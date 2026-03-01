@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Lira</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Well Do You Know Lira? 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #FFB6C1;
+            --deep-pink: #FF69B4;
+            --soft-coral: #F4A460;
+            --cream: #FFF8F0;
+            --dark-text: #4A4A4A;
+            --shadow: rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFE4E1 0%, #FFF0F5 50%, #FFE4E1 100%);
+            min-height: 100vh;
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        /* Floating Elements Background */
+        .floating-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .profile-header {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,182,193,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 10px 30px rgba(255,105,180,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--deep-pink), var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(255,105,180,0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,105,180,0.5);
+        }
+
+        .start-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .start-btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--deep-pink);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #FFE4E1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-pink), var(--deep-pink));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 40px var(--shadow);
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .question-card.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* Different Question Types */
+        
+        /* Type 1: Grid Selection */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: #FFF0F5;
+            border: 2px solid transparent;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,182,193,0.3);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+            color: white;
+            border-color: var(--deep-pink);
+            transform: scale(1.02);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #90EE90, #32CD32);
+            color: white;
+            border-color: #32CD32;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+            color: white;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Type 2: Slider */
+        .slider-container {
+            margin: 30px 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #FFE4E1;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--deep-pink), var(--primary-pink));
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(255,105,180,0.4);
+            transition: transform 0.2s;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-pink);
+            margin: 15px 0;
+        }
+
+        /* Type 3: Emoji Scale */
+        .emoji-scale {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            gap: 10px;
+        }
+
+        .emoji-option {
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            padding: 10px;
+            border-radius: 15px;
+        }
+
+        .emoji-option:hover {
+            transform: scale(1.2);
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .emoji-option.selected {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.3);
+            background: rgba(255,182,193,0.2);
+        }
+
+        /* Type 4: Drag and Drop Ranking */
+        .ranking-container {
+            margin: 20px 0;
+        }
+
+        .ranking-item {
+            background: linear-gradient(135deg, #FFF0F5, #FFE4E1);
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 12px;
+            cursor: move;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .ranking-item:hover {
+            transform: translateX(5px);
+            border-color: var(--primary-pink);
+            box-shadow: 0 5px 15px rgba(255,182,193,0.2);
+        }
+
+        .ranking-item.dragging {
+            opacity: 0.5;
+            transform: scale(1.02);
+        }
+
+        .rank-number {
+            background: var(--deep-pink);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Type 5: Image Choice (Color Selection) */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .color-option {
+            aspect-ratio: 1;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 4px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .color-option:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .color-option.selected {
+            border-color: var(--deep-pink);
+            transform: scale(1.1);
+        }
+
+        .color-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Type 6: Fill in Blank */
+        .fill-blank {
+            font-size: 1.2rem;
+            line-height: 2;
+            margin: 20px 0;
+        }
+
+        .blank-input {
+            border: none;
+            border-bottom: 3px solid var(--primary-pink);
+            background: transparent;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--deep-pink);
+            font-weight: 600;
+            text-align: center;
+            min-width: 150px;
+            padding: 5px 10px;
+            transition: all 0.3s;
+        }
+
+        .blank-input:focus {
+            outline: none;
+            border-bottom-color: var(--deep-pink);
+            background: rgba(255,182,193,0.1);
+            border-radius: 5px 5px 0 0;
+        }
+
+        /* Type 7: This or That */
+        .this-or-that {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .choice-card {
+            flex: 1;
+            max-width: 200px;
+            background: white;
+            border: 3px solid #FFE4E1;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 0;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-pink);
+            box-shadow: 0 15px 30px rgba(255,182,193,0.3);
+        }
+
+        .choice-card.selected {
+            border-color: var(--deep-pink);
+            color: white;
+        }
+
+        .choice-card.selected::before {
+            opacity: 1;
+        }
+
+        .choice-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .choice-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .choice-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Type 8: Memory Match Cards */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .memory-card {
+            background: linear-gradient(135deg, #FFF0F5, #FFE4E1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .memory-card:hover {
+            transform: rotate(2deg) scale(1.02);
+            border-color: var(--primary-pink);
+        }
+
+        .memory-card.selected {
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .memory-emoji {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .next-btn, .prev-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, var(--deep-pink), var(--primary-pink));
+            color: white;
+            box-shadow: 0 5px 20px rgba(255,105,180,0.3);
+        }
+
+        .next-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .prev-btn {
+            background: white;
+            color: var(--deep-pink);
+            border: 2px solid var(--primary-pink);
+        }
+
+        .prev-btn:hover {
+            background: #FFF0F5;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-emoji {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .score-svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .score-bg {
+            fill: none;
+            stroke: #FFE4E1;
+            stroke-width: 10;
+        }
+
+        .score-progress {
+            fill: none;
+            stroke: url(#gradient);
+            stroke-width: 10;
+            stroke-linecap: round;
+                       stroke-linecap: round;
+            stroke-dasharray: 565;
+            stroke-dashoffset: 565;
+            transition: stroke-dashoffset 2s ease-out;
+        }
+
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--deep-pink);
+        }
+
+        .result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-pink);
+            margin-bottom: 15px;
+        }
+
+        .result-description {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .result-details {
+            background: linear-gradient(135deg, #FFF0F5, #FFE4E1);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,182,193,0.3);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .detail-value {
+            color: var(--deep-pink);
+            font-weight: 600;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--deep-pink), var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(255,105,180,0.4);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,105,180,0.5);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-pink);
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .options-grid, .color-grid, .memory-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .this-or-that {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .choice-card {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question-card {
+                padding: 25px;
+            }
+        }
+
+        /* Hint Box */
+        .hint-box {
+            background: linear-gradient(135deg, #FFF8DC, #FFFACD);
+            border-left: 4px solid #FFD700;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #8B7355;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Timer for some questions */
+        .timer-bar {
+            height: 4px;
+            background: #FFE4E1;
+            border-radius: 2px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .timer-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-pink), var(--deep-pink));
+            width: 100%;
+            transition: width 0.1s linear;
+        }
+
+        /* Fun Fact Popup */
+        .fun-fact {
+            background: linear-gradient(135deg, #E6F3FF, #B8D4E8);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            animation: slideUp 0.5s ease;
+            border: 2px solid #4A90E2;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fun-fact.show {
+            display: block;
+        }
+
+        .fun-fact-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <!-- SVG Definitions -->
+    <svg width="0" height="0">
+        <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="profile-header">
+                <div class="avatar">👩‍🦱</div>
+                <h1>How Well Do You Know Lira?</h1>
+                <p class="subtitle">The ultimate friendship test! 💕</p>
+                <div style="margin: 30px 0; color: #666; font-size: 0.95rem; line-height: 1.8;">
+                    <p>Think you know everything about Lira Jane Gulane?</p>
+                    <p>From her favorite midnight snacks to her deepest fears...</p>
+                    <p>Let's see if you're a <strong>Bestie</strong>, <strong>Close Friend</strong>, or just an <strong>Acquaintance</strong>!</p>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">Start Quiz ✨</button>
+            </div>
+            
+            <div style="text-align: center; color: #999; font-size: 0.9rem;">
+                <p>🌸 15 unique questions • 5 minutes • No cheating! 🌸</p>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="quizContainer">
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span>Question <span id="currentQ">1</span>/15</span>
+                    <span id="progressPercent">7%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 7%"></div>
+                </div>
+            </div>
+
+            <!-- Question 1: Multiple Choice (Basics) -->
+            <div class="question-card active" data-type="grid" data-answer="Cancer">
+                <span class="question-number">01 • Zodiac Zone</span>
+                <h3 class="question-text">Lira was born on June 30, 2003. What's her zodiac sign?</h3>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this, 'Gemini')">♊ Gemini</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Cancer')">♋ Cancer</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Leo')">♌ Leo</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Taurus')">♉ Taurus</button>
+                </div>
+                <div class="fun-fact" id="fact1">
+                    <span class="fun-fact-icon">💡</span>
+                    <strong>Fun Fact:</strong> Cancers are known for being caring and emotional - just like Lira! Her birthday is June 30th.
+                </div>
+            </div>
+
+            <!-- Question 2: Color Selection -->
+            <div class="question-card" data-type="color" data-answer="Pink">
+                <span class="question-number">02 • Color Psychology</span>
+                <h3 class="question-text">If Lira's life had a color palette, which color would dominate?</h3>
+                <div class="color-grid">
+                    <div class="color-option" style="background: linear-gradient(135deg, #FFB6C1, #FF69B4)" onclick="selectColor(this, 'Pink')" title="Pink"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #87CEEB, #4682B4)" onclick="selectColor(this, 'Blue')" title="Blue"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #DDA0DD, #9370DB)" onclick="selectColor(this, 'Purple')" title="Purple"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #F4A460, #D2691E)" onclick="selectColor(this, 'Orange')" title="Orange"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #98FB98, #32CD32)" onclick="selectColor(this, 'Green')" title="Green"></div>
+                    <div class="color-option" style="background: linear-gradient(135deg, #FFD700, #FFA500)" onclick="selectColor(this, 'Yellow')" title="Yellow"></div>
+                </div>
+                <div class="fun-fact" id="fact2">
+                    <span class="fun-fact-icon">🎨</span>
+                    <strong>Pink Perfect:</strong> Lira's favorite color is pink - soft, sweet, and totally her vibe!
+                </div>
+            </div>
+
+            <!-- Question 3: This or That -->
+            <div class="question-card" data-type="thisorthat" data-answer="Night">
+                <span class="question-number">03 • Daily Rhythm</span>
+                <h3 class="question-text">When is Lira most productive and alive?</h3>
+                <div class="this-or-that">
+                    <div class="choice-card" onclick="selectThisOrThat(this, 'Morning')">
+                        <div class="choice-icon">🌅</div>
+                        <div class="choice-text">Morning Person<br><small>Up at 8am</small></div>
+                    </div>
+                    <div class="choice-card" onclick="selectThisOrThat(this, 'Night')">
+                        <div class="choice-icon">🌙</div>
+                        <div class="choice-text">Night Owl<br><small>Bed at 12am</small></div>
+                    </div>
+                </div>
+                <div class="fun-fact" id="fact3">
+                    <span class="fun-fact-icon">🦉</span>
+                    <strong>Night Owl:</strong> Lira is definitely a night person! She wakes up at 8am but her productivity peaks at night.
+                </div>
+            </div>
+
+            <!-- Question 4: Fill in Blank -->
+            <div class="question-card" data-type="fillblank" data-answer="Adobo">
+                <span class="question-number">04 • Foodie Facts</span>
+                <h3 class="question-text">If Lira could only eat one Filipino dish for the rest of her life, it would be 
+                    <input type="text" class="blank-input" id="foodInput" placeholder="type here..." oninput="checkFillBlank(this)">
+                </h3>
+                <div style="margin-top: 20px; font-size: 0.9rem; color: #888;">
+                    Hint: It's a classic Filipino stew with meat marinated in vinegar, soy sauce, and garlic...
+                </div>
+                <div class="fun-fact" id="fact4">
+                    <span class="fun-fact-icon">🍽️</span>
+                    <strong>Yum!</strong> Adobo is Lira's absolute favorite food! She also loves mango Graham for dessert.
+                </div>
+            </div>
+
+            <!-- Question 5: Emoji Scale -->
+            <div class="question-card" data-type="emoji" data-answer="🫣">
+                <span class="question-number">05 • Emoji Expert</span>
+                <h3 class="question-text">Which emoji does Lira use the MOST?</h3>
+                <div class="emoji-scale">
+                    <span class="emoji-option" onclick="selectEmoji(this, '😂')">😂</span>
+                    <span class="emoji-option" onclick="selectEmoji(this, '🫣')">🫣</span>
+                    <span class="emoji-option" onclick="selectEmoji(this, '❤️')">❤️</span>
+                    <span class="emoji-option" onclick="selectEmoji(this, '🔥')">🔥</span>
+                    <span class="emoji-option" onclick="selectEmoji(this, '✨')">✨</span>
+                </div>
+                <div style="text-align: center; margin-top: 10px; color: #888; font-size: 0.9rem;">
+                    Her top 4: 🫣🥹😭🫶
+                </div>
+                <div class="fun-fact" id="fact5">
+                    <span class="fun-fact-icon">📱</span>
+                    <strong>Texting Style:</strong> Lira uses 🫣 (peekaboo face) the most! She's also a "paragraph" texter who replies fast.
+                </div>
+            </div>
+
+            <!-- Question 6: Multiple Choice (Favorites) -->
+            <div class="question-card" data-type="grid" data-answer="Strawberry">
+                <span class="question-number">06 • Sweet Tooth</span>
+                <h3 class="question-text">What ice cream flavor makes Lira's heart melt?</h3>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this, 'Chocolate')">🍫 Chocolate</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Vanilla')">🍦 Vanilla</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Strawberry')">🍓 Strawberry</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Mango')">🥭 Mango</button>
+                </div>
+                <div class="fun-fact" id="fact6">
+                    <span class="fun-fact-icon">🍦</span>
+                    <strong>Sweet Facts:</strong> Strawberry ice cream is her fave! She also loves Twix chocolate and Pringles.
+                </div>
+            </div>
+
+            <!-- Question 7: Memory Cards -->
+            <div class="question-card" data-type="memory" data-answer="Words of affirmation">
+                <span class="question-number">07 • Love Language</span>
+                <h3 class="question-text">How does Lira feel most loved?</h3>
+                <div class="memory-grid">
+                    <div class="memory-card" onclick="selectMemory(this, 'Gift giving')">
+                        <div class="memory-emoji">🎁</div>
+                        <div>Receiving Gifts</div>
+                    </div>
+                    <div class="memory-card" onclick="selectMemory(this, 'Quality time')">
+                        <div class="memory-emoji">⏰</div>
+                        <div>Quality Time</div>
+                    </div>
+                    <div class="memory-card" onclick="selectMemory(this, 'Words of affirmation')">
+                        <div class="memory-emoji">💬</div>
+                        <div>Words of Affirmation</div>
+                    </div>
+                    <div class="memory-card" onclick="selectMemory(this, 'Physical touch')">
+                        <div class="memory-emoji">🤗</div>
+                        <div>Physical Touch</div>
+                    </div>
+                </div>
+                <div class="fun-fact" id="fact7">
+                    <span class="fun-fact-icon">💝</span>
+                    <strong>Heart Matters:</strong> Lira's love language is Words of Affirmation! Tell her she's caring and pretty (her top 3 traits).
+                </div>
+            </div>
+
+            <!-- Question 8: Slider -->
+            <div class="question-card" data-type="slider" data-answer="5" data-tolerance="0">
+                <span class="question-number">08 • Height Check</span>
+                <h3 class="question-text">How tall is Lira? (in feet)</h3>
+                <div class="slider-container">
+                    <input type="range" min="4" max="6" step="0.5" value="5" class="slider" id="heightSlider" oninput="updateSlider(this)">
+                    <div class="slider-value" id="sliderValue">5.0 ft</div>
+                    <div class="slider-labels">
+                        <span>4.0 ft</span>
+                        <span>5.0 ft</span>
+                        <span>6.0 ft</span>
+                    </div>
+                </div>
+                <div class="fun-fact" id="fact8">
+                    <span class="fun-fact-icon">📏</span>
+                    <strong>Petite Queen:</strong> Lira is exactly 5 feet tall! Fun fact: Her shoe size is 36.
+                </div>
+            </div>
+
+            <!-- Question 9: Ranking -->
+            <div class="question-card" data-type="ranking" data-answer="Mango,Tulip,Dog">
+                <span class="question-number">09 • Favorites Rank</span>
+                <h3 class="question-text">Rank Lira's favorites: Drag to order (Favorite to Least)</h3>
+                <div class="hint-box">
+                    <span>💡</span>
+                    <span>Drag the items to reorder them! Top = Most favorite</span>
+                </div>
+                <div class="ranking-container" id="rankingContainer">
+                    <div class="ranking-item" draggable="true" data-value="Mango">
+                        <span class="rank-number">1</span>
+                        <span>🥭 Mango (Fruit)</span>
+                    </div>
+                    <div class="ranking-item" draggable="true" data-value="Tulip">
+                        <span class="rank-number">2</span>
+                        <span>🌷 Tulip (Flower)</span>
+                    </div>
+                    <div class="ranking-item" draggable="true" data-value="Dog">
+                        <span class="rank-number">3</span>
+                        <span>🐕 Dog (Animal)</span>
+                    </div>
+                </div>
+                <button class="next-btn" onclick="checkRanking()" style="margin-top: 20px;">Confirm Order ✓</button>
+                <div class="fun-fact" id="fact9">
+                    <span class="fun-fact-icon">🌟</span>
+                    <strong>Her Faves:</strong> Mango is her favorite fruit, Tulips are her favorite flowers, and she loves dogs! She grew up with 2 dogs.
+                </div>
+            </div>
+
+            <!-- Question 10: Multiple Choice (Personality) -->
+            <div class="question-card" data-type="grid" data-answer="Introvert-ambivert">
+                <span class="question-number">10 • Social Battery</span>
+                <h3 class="question-text">How would Lira describe her social personality?</h3>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this, 'Extrovert')">🎉 Extrovert</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Introvert')">📚 Introvert</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Introvert-ambivert')">🌗 Introvert-Ambivert</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Ambivert')">⚖️ Pure Ambivert</button>
+                </div>
+                <div class="fun-fact" id="fact10">
+                    <span class="fun-fact-icon">🔋</span>
+                    <strong>Social Style:</strong> Lira is an introvert-ambivert! She recharges by sleeping and disappears sometimes to go with the flow.
+                </div>
+            </div>
+
+            <!-- Question 11: This or That -->
+            <div class="question-card" data-type="thisorthat" data-answer="Cappuccino">
+                <span class="question-number">11 • Caffeine Fix</span>
+                <h3 class="question-text">What's Lira's go-to coffee order?</h3>
+                <div class="this-or-that">
+                    <div class="choice-card" onclick="selectThisOrThat(this, 'Matcha')">
+                        <div class="choice-icon">🍵</div>
+                        <div class="choice-text">Matcha Latte<br><small>Her milk tea choice</small></div>
+                    </div>
+                    <div class="choice-card" onclick="selectThisOrThat(this, 'Cappuccino')">
+                        <div class="choice-icon">☕</div>
+                        <div class="choice-text">Cappuccino<br><small>Coffee time!</small></div>
+                    </div>
+                </div>
+                <div class="fun-fact" id="fact11">
+                    <span class="fun-fact-icon">☕</span>
+                    <strong>Coffee vs Tea:</strong> For coffee, it's Cappuccino! For milk tea, it's Matcha. Best of both worlds!
+                </div>
+            </div>
+
+            <!-- Question 12: Multiple Choice (Fear) -->
+            <div class="question-card" data-type="grid" data-answer="Failure">
+                <span class="question-number">12 • Deep Dive</span>
+                <h3 class="question-text">What is Lira's biggest fear?</h3>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this, 'Spiders')">🕷️ Spiders</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Darkness')">🌑 Darkness</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Failure')">📉 Failure</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Heights')">🏔️ Heights</button>
+                </div>
+                <div class="fun-fact" id="fact12">
+                    <span class="fun-fact-icon">💪</span>
+                    <strong>Deep Fear:</strong> Lira's biggest fear is failure - but that's also what drives her to be Dean's List material!
+                </div>
+            </div>
+
+            <!-- Question 13: Fill in Blank -->
+            <div class="question-card" data-type="fillblank" data-answer="Kapoyyy">
+                <span class="question-number">13 • Catchphrase</span>
+                <h3 class="question-text">Fill in Lira's signature phrase: "I always say '<input type="text" class="blank-input" id="phraseInput" placeholder="???">'"
+                </h3>
+                <div style="margin-top: 20px; font-size: 0.9rem; color: #888;">
+                    Hint: It's a Cebuano expression meaning "I'm tired"...
+                </div>
+                <div class="fun-fact" id="fact13">
+                    <span class="fun-fact-icon">🗣️</span>
+                    <strong>Catchphrase:</strong> "Kapoyyy" (I'm tired) is her signature phrase! She also says "ambot lang" (I don't know) a lot.
+                </div>
+            </div>
+
+            <!-- Question 14: Multiple Choice (Family) -->
+            <div class="question-card" data-type="grid" data-answer="Comedian">
+                <span class="question-number">14 • Family Role</span>
+                <h3 class="question-text">What role does Lira play in her family?</h3>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this, 'Planner')">📋 The Planner</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Comedian')">😂 The Comedian</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Mediator')">⚖️ The Mediator</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Rebel')">😈 The Rebel</button>
+                </div>
+                <div class="fun-fact" id="fact14">
+                    <span class="fun-fact-icon">👨‍👩‍👧‍👦</span>
+                    <strong>Family Facts:</strong> Lira is the oldest of 2 siblings and the "comedian" of the family! Their tradition is eating dinner together.
+                </div>
+            </div>
+
+            <!-- Question 15: Multiple Choice (Achievement) -->
+            <div class="question-card" data-type="grid" data-answer="Dean&#39;s list">
+                <span class="question-number">15 • Proud Moment</span>
+                <h3 class="question-text">What is Lira's proudest achievement?</h3>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this, 'Graduation')">🎓 Graduation</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Teaching job')">👩‍🏫 First Teaching Job</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Dean&#39;s list')">🌟 Dean's List</button>
+                    <button class="option-btn" onclick="selectOption(this, 'Cooking skills')">👨‍🍳 Master Chef</button>
+                </div>
+                <div class="fun-fact" id="fact15">
+                    <span class="fun-fact-icon">🏆</span>
+                    <strong>Achievement Unlocked:</strong> Making Dean's List is her proudest achievement! She studied BSED English and dreams of being a teacher (or was it a nun? 😄).
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="nav-buttons" id="navButtons">
+                <button class="prev-btn" onclick="prevQuestion()" id="prevBtn" style="display: none;">← Previous</button>
+                <button class="next-btn" onclick="nextQuestion()" id="nextBtn" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen" id="resultsScreen">
+            <div class="result-card">
+                <div class="result-emoji" id="resultEmoji">🎉</div>
+                <h2 class="result-title" id="resultTitle">Quiz Complete!</h2>
+                
+                <div class="score-circle">
+                    <svg class="score-svg" viewBox="0 0 200 200">
+                        <circle class="score-bg" cx="100" cy="100" r="90"></circle>
+                        <circle class="score-progress" id="scoreCircle" cx="100" cy="100" r="90"></circle>
+                    </svg>
+                    <div class="score-text" id="scoreText">0%</div>
+                </div>
+
+                <p class="result-description" id="resultDescription">Calculating your friendship level...</p>
+
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Correct Answers</span>
+                        <span class="detail-value" id="correctCount">0/15</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Friendship Level</span>
+                        <span class="detail-value" id="friendLevel">Stranger</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Lira's Reaction</span>
+                        <span class="detail-value" id="liraReaction">🤔</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 20px; background: #FFF0F5; border-radius: 15px; font-size: 0.95rem; color: #666; line-height: 1.6;">
+                    <strong>Remember:</strong> Lira values individual well-being, hates okra and batong, can't stand noisy crowds, and is secretly good at cooking but bad at dancing! 💕
+                </div>
+
+                <button class="restart-btn" onclick="restartQuiz()">Try Again 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz State
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = {};
+        const totalQuestions = 15;
+
+        // Question Data
+        const questions = [
+            { type: 'grid', answer: 'Cancer' },
+            { type: 'color', answer: 'Pink' },
+            { type: 'thisorthat', answer: 'Night' },
+            { type: 'fillblank', answer: 'Adobo' },
+            { type: 'emoji', answer: '🫣' },
+            { type: 'grid', answer: 'Strawberry' },
+            { type: 'memory', answer: 'Words of affirmation' },
+            { type: 'slider', answer: '5', tolerance: 0 },
+            { type: 'ranking', answer: 'Mango,Tulip,Dog' },
+            { type: 'grid', answer: 'Introvert-ambivert' },
+            { type: 'thisorthat', answer: 'Cappuccino' },
+            { type: 'grid', answer: 'Failure' },
+            { type: 'fillblank', answer: 'Kapoyyy' },
+            { type: 'grid', answer: 'Comedian' },
+            { type: 'grid', answer: 'Dean\'s list' }
+        ];
+
+        // Initialize floating background
+        function initFloatingBg() {
+            const bg = document.getElementById('floatingBg');
+            const emojis = ['🌸', '💖', '✨', '🌷', '🎀', '🌺', '💕', '🌟'];
+            for (let i = 0; i < 15; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-item';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.top = Math.random() * 100 + '%';
+                el.style.animationDelay = Math.random() * 20 + 's';
+                el.style.animationDuration = (15 + Math.random() * 10) + 's';
+                bg.appendChild(el);
+            }
+        }
+
+        initFloatingBg();
+
+        // Start Quiz
+        function startQuiz() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            showQuestion(0);
+        }
+
+        // Show Question
+        function showQuestion(index) {
+            const cards = document.querySelectorAll('.question-card');
+            cards.forEach((card, i) => {
+                card.classList.remove('active');
+                if (i === index) {
+                    card.classList.add('active');
+                    // Show fun fact if already answered
+                    if (answers[index] !== undefined) {
+                        document.getElementById(`fact${index + 1}`).classList.add('show');
+                    }
+                }
+            });
+
+            // Update progress
+            const progress = ((index + 1) / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('currentQ').textContent = index + 1;
+            document.getElementById('progressPercent').textContent = Math.round(progress) + '%';
+
+            // Update nav buttons
+            document.getElementById('prevBtn').style.display = index === 0 ? 'none' : 'block';
+            document.getElementById('nextBtn').disabled = answers[index] === undefined;
+            document.getElementById('nextBtn').textContent = index === totalQuestions - 1 ? 'See Results! 🎉' : 'Next →';
+
+            // Initialize special question types
+            if (questions[index].type === 'ranking') {
+                initRanking();
+            }
+
+            currentQuestion = index;
+        }
+
+        // Selection Functions
+        function selectOption(btn, value) {
+            const card = btn.closest('.question-card');
+            const buttons = card.querySelectorAll('.option-btn');
+            
+            buttons.forEach(b => {
+                b.classList.remove('selected', 'correct', 'wrong');
+                b.disabled = true;
+            });
+
+            const isCorrect = value === questions[currentQuestion].answer;
+            btn.classList.add(isCorrect ? 'correct' : 'wrong');
+            
+            if (!isCorrect) {
+                buttons.forEach(b => {
+                    if (b.textContent.includes(questions[currentQuestion].answer)) {
+                        b.classList.add('correct');
+                    }
+                });
+            } else {
+                score++;
+            }
+
+            answers[currentQuestion] = value;
+            document.getElementById(`fact${currentQuestion + 1}`).classList.add('show');
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function selectColor(el, value) {
+            const card = el.closest('.question-card');
+            const options = card.querySelectorAll('.color-option');
+            
+            options.forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+
+            const isCorrect = value === questions[currentQuestion].answer;
+            if (isCorrect) score++;
+            
+            answers[currentQuestion] = value;
+            document.getElementById(`fact${currentQuestion + 1}`).classList.add('show');
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function selectThisOrThat(card, value) {
+            const cards = card.parentElement.querySelectorAll('.choice-card');
+            cards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+
+            const isCorrect = value === questions[currentQuestion].answer;
+            if (isCorrect) score++;
+            
+            answers[currentQuestion] = value;
+            document.getElementById(`fact${currentQuestion + 1}`).classList.add('show');
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function selectEmoji(el, value) {
+            const emojis = el.parentElement.querySelectorAll('.emoji-option');
+            emojis.forEach(e => e.classList.remove('selected'));
+            el.classList.add('selected');
+
+            const isCorrect = value === questions[currentQuestion].answer;
+            if (isCorrect) score++;
+            
+            answers[currentQuestion] = value;
+            document.getElementById(`fact${currentQuestion + 1}`).classList.add('show');
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function selectMemory(card, value) {
+            const cards = card.parentElement.querySelectorAll('.memory-card');
+            cards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+
+            const isCorrect = value === questions[currentQuestion].answer;
+            if (isCorrect) score++;
+            
+            answers[currentQuestion] = value;
+            document.getElementById(`fact${currentQuestion + 1}`).classList.add('show');
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function updateSlider(slider) {
+            const value = slider.value;
+            document.getElementById('sliderValue').textContent = value + ' ft';
+            
+            const isCorrect = value === questions[currentQuestion].answer;
+            if (isCorrect && answers[currentQuestion] !== value) {
+                score++;
+            }
+            
+            answers[currentQuestion] = value;
+            document.getElementById(`fact${currentQuestion + 1}`).classList.add('show');
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function checkFillBlank(input) {
+            const value = input.value.trim();
+            const correct = questions[currentQuestion].answer;
+            
+            if (value.toLowerCase() === correct.toLowerCase()) {
+                input.style.borderBottomColor = '#32CD32';
+                if (answers[currentQuestion] !== value) {
+                    score++;
+                    answers[currentQuestion] = value;
+                    document.getElementById(`fact${currentQuestion + 1}`).classList.add('show');
+                    document.getElementById('nextBtn').disabled = false;
+                }
+            } else {
+                input.style.borderBottomColor = value.length > 2 ? '#FF69B4' : 'var(--primary-pink)';
+            }
+        }
+
+        // Ranking functionality
+        let draggedElement = null;
+
+        function initRanking() {
+            const container = document.getElementById('rankingContainer');
+            const items = container.querySelectorAll('.ranking-item');
+            
+            items.forEach(item => {
+                item.addEventListener('dragstart', dragStart);
+                item.addEventListener('dragend', dragEnd);
+                item.addEventListener('dragover', dragOver);
+                item.addEventListener('drop', drop);
+                item.addEventListener('dragenter', dragEnter);
+                item.addEventListener('dragleave', dragLeave);
+            });
+        }
+
+        function dragStart(e) {
+            draggedElement = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function dragEnd(e) {
+            this.classList.remove('dragging');
+            updateRankNumbers();
+        }
+
+        function dragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        }
+
+        function dragEnter(e) {
+            e.preventDefault();
+            if (this !== draggedElement) {
+                this.style.transform = 'translateX(10px)';
+            }
+        }
+
+        function dragLeave(e) {
+            this.style.transform = '';
+        }
+
+        function drop(e) {
+            e.preventDefault();
+            this.style.transform = '';
+            
+            if (this !== draggedElement) {
+                const container = document.getElementById('rankingContainer');
+                const allItems = [...container.querySelectorAll('.ranking-item')];
+                const draggedIdx = allItems.indexOf(draggedElement);
+                const droppedIdx = allItems.indexOf(this);
+                
+                if (draggedIdx < droppedIdx) {
+                    this.after(draggedElement);
+                } else {
+                    this.before(draggedElement);
+                }
+            }
+        }
+
+        function updateRankNumbers() {
+            const items = document.querySelectorAll('.ranking-item');
+            items.forEach((item, index) => {
+                item.querySelector('.rank-number').textContent = index + 1;
+            });
+        }
+
+        function checkRanking() {
+            const items = document.querySelectorAll('.ranking-item');
+            const currentOrder = Array.from(items).map(item => item.dataset.value).join(',');
+            const correctOrder = questions[currentQuestion].answer;
+            
+            if (currentOrder === correctOrder) {
+                score++;
+                items.forEach(item => {
+                    item.style.background = 'linear-gradient(135deg, #90EE90, #32CD32)';
+                    item.style.color = 'white';
+                });
+            } else {
+                items.forEach((item, index) => {
+                    const correctValues = correctOrder.split(',');
+                    if (item.dataset.value === correctValues[index]) {
+                        item.style.background = 'linear-gradient(135deg, #90EE90, #32CD32)';
+                        item.style.color = 'white';
+                    } else {
+                        item.style.background = 'linear-gradient(135deg, #FFB6C1, #FF69B4)';
+                        item.style.color = 'white';
+                    }
+                });
+            }
+            
+            answers[currentQuestion] = currentOrder;
+            document.getElementById(`fact${currentQuestion + 1}`).classList.add('show');
+            document.getElementById('nextBtn').disabled = false;
+            
+            // Disable further dragging
+            items.forEach(item => item.draggable = false);
+        }
+
+        // Navigation
+        function nextQuestion() {
+            if (currentQuestion < totalQuestions - 1) {
+                showQuestion(currentQuestion + 1);
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                showQuestion(currentQuestion - 1);
+            }
+        }
+
+        // Show Results
+        function showResults() {
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const circumference = 2 * Math.PI * 90;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            // Animate score
+            setTimeout(() => {
+                document.getElementById('scoreCircle').style.strokeDashoffset = offset;
+            }, 100);
+            
+            // Count up animation
+            let currentScore = 0;
+            const scoreInterval = setInterval(() => {
+                if (currentScore >= percentage) {
+                    clearInterval(scoreInterval);
+                } else {
+                    currentScore++;
+                    document.getElementById('scoreText').textContent = currentScore + '%';
+                }
+            }, 20);
+            
+            // Determine level
+            let level, emoji, description, reaction;
+            if (percentage >= 90) {
+                level = 'Bestie Forever';
+                emoji = '👯‍♀️';
+                description = 'Wow! You know Lira better than she knows herself! You two must be incredibly close. You remember all her favorites, fears, and quirks. True friendship goals! 💕';
+                reaction = '😭🫶 (Crying happy tears)';
+            } else if (percentage >= 70) {
+                level = 'Close Friend';
+                emoji = '🌟';
+                description = 'Great job! You know Lira pretty well. You might not know every tiny detail, but you definitely understand her vibe. You\'re a cherished friend! ✨';
+                reaction = '🫣🥹 (Impressed and touched)';
+            } else if (percentage >= 50) {
+                level = 'Friend';
+                emoji = '🙂';
+                description = 'Not bad! You know the basics about Lira, but there\'s still more to discover. Maybe it\'s time for some deep conversations over mango Graham? 🥭';
+                reaction = '😊 (Appreciative)';
+            } else if (percentage >= 30) {
+                level = 'Acquaintance';
+                emoji = '🤝';
+                description = 'You know a little bit about Lira, but you\'re still getting to know her. Ask her about her barbie collection or her teaching dreams! 🎓';
+                reaction = '🤔 (Thinking...)\n"Do I know you?"';
+            } else {
+                level = 'Stranger Danger';
+                emoji = '😅';
+                description = 'Yikes! You might need to spend more time with Lira. Start with the basics - she loves pink, adobo, and hates okra. And remember, she\'s the comedian of the family! 😂';
+                reaction = '🫣 (Awkward)\n"Who are you again?"';
+            }
+            
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('resultTitle').textContent = level;
+            document.getElementById('resultDescription').textContent = description;
+            document.getElementById('correctCount').textContent = score + '/' + totalQuestions;
+            document.getElementById('friendLevel').textContent = level;
+            document.getElementById('liraReaction').textContent = reaction;
+            
+            // Confetti effect
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#FFB6C1', '#FF69B4', '#F4A460', '#FFD700', '#98FB98'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answers = {};
+            
+            // Reset all selections
+            document.querySelectorAll('.option-btn, .color-option, .choice-card, .emoji-option, .memory-card').forEach(el => {
+                el.classList.remove('selected', 'correct', 'wrong');
+                el.disabled = false;
+            });
+            
+            document.querySelectorAll('.fun-fact').forEach(f => f.classList.remove('show'));
+            
+            // Reset inputs
+            document.querySelectorAll('.blank-input').forEach(input => {
+                input.value = '';
+                input.style.borderBottomColor = 'var(--primary-pink)';
+            });
+            
+            // Reset ranking
+            const container = document.getElementById('rankingContainer');
+            if (container) {
+                const items = container.querySelectorAll('.ranking-item');
+                items.forEach((item, index) => {
+                    item.style.background = '';
+                    item.style.color = '';
+                    item.draggable = true;
+                });
+            }
+            
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quizContainer').style.display === 'block') {
+                if (e.key === 'ArrowRight' && !document.getElementById('nextBtn').disabled) {
+                    nextQuestion();
+                } else if (e.key === 'ArrowLeft' && currentQuestion > 0) {
+                    prevQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
